@@ -1,0 +1,180 @@
+/* ═══════════════════════════════════════════════════════════════
+   Sistema de diseño · DTDA · Universidad Técnica de Machala
+   Destilado de Curriculum-Sync. Los colores están medidos por
+   conteo de píxeles sobre el brochure oficial, con sus ratios de
+   contraste auditados.
+
+   LA REGLA QUE GOBIERNA TODO:
+   la marca se respeta en la superficie, no en la letra.
+     · #0C5E9A es el azul del logotipo (6,81:1): trazo, icono,
+       relleno. NUNCA texto. El texto azul es #0A4E80 (7,35:1).
+     · El cuerpo NO es negro: es el navy de titular #1F3465
+       (12,09:1). El secundario es #354774 (7,70:1).
+     · #F58037 (2,62:1) es MASA y nada más: franja, pastilla,
+       cabecera de tabla. Nunca texto, nunca trazo fino.
+     · Si el naranja aparece tres veces en una pantalla, sobra
+       en dos.
+
+   NO HAY MODO OSCURO, y es deliberado: el tema está auditado
+   solo para fondo claro. Añadirlo obliga a inventar hex y rompe
+   la auditoría.
+   ═══════════════════════════════════════════════════════════════ */
+
+:root{
+  /* Superficies */
+  --bg:#FFFFFF; --surface:#F3F6F6; --surface-alt:#E7EDEE; --filete:#CEDFEB;
+  /* Tinta */
+  --tinta:#1F3465; --tinta-suave:#354774;
+  /* Azul institucional */
+  --azul:#0C5E9A; --azul-tinta:#0A4E80; --azul-fuerte:#09436E; --azul-panel:#DAEFF9;
+  /* Naranja institucional: solo masa */
+  --naranja:#F58037; --naranja-tinta:#803506; --naranja-panel:#F8E9DF;
+  /* Positivo y alerta */
+  --verde:#00795C; --verde-tinta:#005642; --verde-panel:#D3F2EB;
+  --alerta:#B63D30; --alerta-tinta:#862D23;
+  /* Tipografía: Fraunces para impresos y documentos, Newsreader para apps */
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Source Sans 3","Segoe UI",Candara,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --r-s:5px; --r-m:9px; --r-l:14px;
+}
+*{box-sizing:border-box;}
+[hidden]{display:none !important;}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.6;
+     color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--serif);font-optical-sizing:auto;font-weight:560;
+            line-height:1.18;margin:0;letter-spacing:-.008em;color:var(--tinta);}
+p{margin:0 0 1rem;}
+a{color:var(--azul-tinta);}
+a:focus-visible,button:focus-visible{outline:2px solid var(--naranja);outline-offset:2px;}
+
+/* ── Cabecera: franja de marca + logotipo + nombre ───────────────
+   La franja naranja de 6px arriba del todo es la firma del sistema. */
+.franja-marca{height:6px;background:var(--naranja);}
+.masthead{background:var(--bg);border-bottom:1px solid var(--filete);}
+.masthead-interior{max-width:1280px;margin:0 auto;padding:10px clamp(16px,4vw,36px);
+  display:flex;flex-wrap:wrap;row-gap:8px;align-items:center;justify-content:space-between;gap:8px 16px;}
+.marca{display:flex;align-items:center;gap:14px;min-width:0;}
+.logo{height:26px;width:auto;display:block;flex:none;}
+.marca-corte{flex:none;width:1px;height:34px;background:var(--filete);}
+.marca-texto{min-width:0;}
+.marca-texto h1{font-size:1.28rem;font-weight:620;}
+.marca-texto h1 em{font-style:italic;font-weight:420;color:var(--azul-tinta);}
+.marca-texto p{margin:0;font-size:.72rem;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--tinta-suave);}
+.pastilla{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;
+  color:var(--tinta-suave);background:var(--surface);border:1px solid var(--filete);
+  border-radius:999px;padding:6px 14px;}
+.punto{width:8px;height:8px;border-radius:50%;background:var(--naranja);flex:none;}
+
+/* ── Lienzo y entradilla ───────────────────────────────────────── */
+.lienzo{max-width:1280px;margin:0 auto;padding:clamp(26px,4vw,52px) clamp(16px,4vw,36px);}
+.lienzo-estrecho{max-width:47rem;}
+.kicker{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.74rem;
+  font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--tinta-suave);
+  flex-wrap:wrap;}
+.kicker-marca{flex:none;width:26px;height:6px;background:var(--naranja);}
+.intro{display:grid;gap:18px;margin-bottom:clamp(28px,4.5vw,48px);}
+.intro-titular h2{font-size:clamp(2rem,5.4vw,3.35rem);line-height:1.04;letter-spacing:-.014em;
+  font-weight:580;max-width:15ch;}
+.intro-titular h2 em{font-style:italic;font-weight:460;color:var(--azul-tinta);}
+.intro-copete{margin:0;max-width:44ch;font-size:1.04rem;line-height:1.65;color:var(--tinta-suave);}
+@media (min-width:900px){
+  .intro-cuerpo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+    gap:clamp(24px,4vw,56px);align-items:start;}
+  .intro-copete{border-left:1px solid var(--filete);padding-left:clamp(20px,2.5vw,34px);padding-bottom:6px;}
+}
+h2.seccion{font-size:clamp(1.4rem,2.6vw,1.85rem);margin-bottom:.35rem;}
+.sub{color:var(--tinta-suave);font-size:.98rem;max-width:62ch;margin:0 0 1.6rem;}
+
+/* ── Tarjetas ──────────────────────────────────────────────────── */
+.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:14px;}
+.tarjeta{background:var(--bg);border:1px solid var(--filete);border-radius:var(--r-l);
+  padding:clamp(20px,2.6vw,28px);}
+.tarjeta h3{font-size:1.05rem;margin-bottom:.5rem;}
+.tarjeta p,.tarjeta li{font-size:.94rem;color:var(--tinta-suave);}
+.tarjeta-clave{border-left:3px solid var(--naranja);}
+.tarjeta li::marker{color:var(--azul);}
+.tarjeta-clave li::marker{color:var(--naranja);}
+
+/* ── Pasos numerados ───────────────────────────────────────────── */
+.fases{display:grid;gap:12px;}
+.fase{background:var(--bg);border:1px solid var(--filete);border-radius:var(--r-l);
+  padding:clamp(18px,2.4vw,26px);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:start;}
+.fase.hecha{border-left:5px solid var(--verde);}
+.fase.curso{border-left:5px solid var(--naranja);background:var(--surface);}
+.fase.espera{border-left:5px solid var(--filete);}
+.ordinal{grid-row:1/3;font-family:var(--serif);font-size:1.5rem;font-weight:560;
+  color:var(--azul-tinta);line-height:1;padding-top:2px;}
+.ordinal::after{content:".";color:var(--naranja);font-style:normal;}
+.etiqueta{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.08em;
+  text-transform:uppercase;padding:.2rem .55rem;border-radius:var(--r-s);margin-left:.6rem;vertical-align:.15em;}
+.etiqueta.hecha{background:var(--verde-panel);color:var(--verde-tinta);}
+.etiqueta.curso{background:var(--naranja);color:var(--tinta);}
+.etiqueta.espera{background:var(--surface-alt);color:var(--tinta-suave);}
+
+/* ── Panel destacado y método ──────────────────────────────────── */
+.panel{background:var(--azul-panel);border-left:5px solid var(--naranja);
+  border-radius:0 var(--r-l) var(--r-l) 0;padding:clamp(22px,3vw,34px);}
+.panel h2{font-size:clamp(1.3rem,2.4vw,1.7rem);margin-bottom:1rem;}
+.metodo{background:var(--surface);border-radius:var(--r-l);padding:clamp(22px,3vw,34px);}
+.metodo li{margin-bottom:.85rem;font-size:.98rem;color:var(--tinta-suave);}
+.metodo li strong{color:var(--tinta);font-weight:600;}
+.metodo li::marker{font-family:var(--mono);font-size:.82rem;color:var(--azul-tinta);font-weight:700;}
+
+/* ── Línea de tiempo ───────────────────────────────────────────── */
+.riel{position:relative;padding-left:1.9rem;}
+.riel::before{content:"";position:absolute;left:.42rem;top:.6rem;bottom:.6rem;width:2px;background:var(--filete);}
+.hito{position:relative;margin-bottom:1.3rem;}
+.hito::before{content:"";position:absolute;left:-1.72rem;top:.42rem;width:.78rem;height:.78rem;
+  border-radius:50%;background:var(--bg);border:2px solid var(--azul);}
+.hito.done::before{background:var(--azul);}
+.hito .fecha{display:block;font-family:var(--mono);font-size:.74rem;color:var(--tinta-suave);}
+
+/* ── Tablas: el naranja vive en la cabecera ────────────────────── */
+.tablawrap{overflow-x:auto;max-width:100%;margin:1.2rem 0 1.9rem;
+  border:1px solid var(--filete);border-radius:var(--r-l);background:var(--bg);}
+table{border-collapse:collapse;width:100%;font-size:.85rem;}
+th{text-align:left;font-weight:700;color:var(--tinta);background:var(--naranja);
+  padding:.6rem .75rem;white-space:nowrap;}
+td{padding:.58rem .75rem;border-bottom:1px solid var(--filete);vertical-align:top;color:var(--tinta-suave);}
+tbody tr:nth-child(even){background:var(--surface);}
+tbody tr:last-child td{border-bottom:0;}
+
+/* ── Cifras destacadas ─────────────────────────────────────────── */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:1.6rem 0 2.2rem;}
+.tile{background:var(--bg);border:1px solid var(--filete);border-top:6px solid var(--naranja);
+  border-radius:var(--r-l);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem;}
+.tile .big{font-family:var(--serif);font-size:1.75rem;font-weight:560;color:var(--tinta);
+  line-height:1;font-variant-numeric:tabular-nums;}
+.tile .cap{font-size:.78rem;color:var(--tinta-suave);line-height:1.4;}
+
+/* ── Figuras ───────────────────────────────────────────────────── */
+figure{margin:1.3rem 0 2.1rem;background:var(--bg);border:1px solid var(--filete);
+  border-radius:var(--r-l);padding:1.2rem 1.1rem .9rem;}
+figure svg{width:100%;height:auto;max-width:100%;display:block;}
+figcaption{font-size:.78rem;color:var(--tinta-suave);margin-top:.8rem;line-height:1.45;}
+
+/* ── Pie institucional ─────────────────────────────────────────── */
+.pie{margin-top:clamp(30px,5vw,56px);background:var(--azul-fuerte);
+  border-top:6px solid var(--naranja);color:#FFFFFF;}
+.pie-interior{max-width:1280px;margin:0 auto;padding:clamp(28px,4vw,44px) clamp(16px,4vw,36px);
+  display:flex;gap:22px;align-items:center;}
+.pie-sello{width:62px;height:62px;flex:none;}
+.pie p{margin:3px 0;color:#FFFFFF;}
+.pie-lema{font-family:var(--serif);font-style:italic;font-size:1.1rem;letter-spacing:.01em;}
+.pie-firma{font-size:.84rem;font-weight:600;}
+.pie-fino{max-width:64ch;font-size:.74rem;opacity:.78;margin-top:10px !important;}
+@media (max-width:560px){.pie-interior{flex-direction:column;align-items:flex-start;}}
+@media (pointer:coarse){a,button{min-height:44px;}}
+
+/* ── Impresión: fuera la interfaz, queda el documento ──────────── */
+@media print{
+  .masthead,.pastilla,.pie{display:none !important;}
+  body{background:#FFFFFF;color:#1F3465;font-size:11pt;}
+  .lienzo{padding:0;max-width:none;}
+  .tarjeta,.fase,.panel{break-inside:avoid;}
+  table th{background:none;color:#1F3465;border-bottom:2px solid #1F3465;}
+  tbody tr:nth-child(even){background:none;}
+}
